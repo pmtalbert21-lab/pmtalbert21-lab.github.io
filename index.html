@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathias Talbert | Product Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Mathias Talbert</h1>
+            <p class="tagline">Senior Product Manager | ML, Platforms &amp; Enterprise Products</p>
+            <div class="contact-links">
+                <a href="https://www.linkedin.com/in/philipmathiastalbert" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="about">
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>About</h2>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            I'm a product manager at Inmar Intelligence, where I've spent the last 5+ years
+                            working across payments, fraud detection, and enterprise platforms. I started as an
+                            analyst building automation tools, got pulled into product when someone on the team
+                            saw potential, and have been growing into the role ever since.
+                        </p>
+                        <p>
+                            The work I'm proudest of is the most technical and the most scrappy. When our
+                            rebates business was getting hit by fraud, I built a detection model myself after
+                            three failed attempts to get ML resources. When I noticed LLMs could parse receipt
+                            images better than our vendor, I prototyped a replacement in a few days. I build
+                            POCs in Python to validate ideas before passing them to engineering for production.
+                        </p>
+                        <p>
+                            I also make hard calls. I've rationalized product portfolios, killing products
+                            that lack market validation and consolidating overlapping offerings. I'd rather
+                            focus deeply on what matters than spread thin across things that don't.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects">
+            <div class="container">
+                <h2 class="section-title">Selected Work</h2>
+
+                <div class="card card-expandable">
+                    <div class="card-header">
+                        <h3>Fraud Detection System</h3>
+                        <span class="card-label">ML + Rules Engine</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="project-summary">
+                            Built deterministic fraud rules that prevented $1.8M in fraudulent payouts,
+                            then built a random forest model myself that classifies ~80% of volume at ~90% accuracy.
+                            Currently deploying as an API service.
+                        </p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>ML</span>
+                            <span>Random Forest</span>
+                            <span>Google Colab</span>
+                            <span>Browser Fingerprinting</span>
+                        </div>
+                        <button class="expand-btn" onclick="toggleExpand(this)">Read more</button>
+                        <div class="expandable-content">
+                            <p>
+                                Our rebates business was getting crushed by AI-generated fake receipts. The
+                                platform had no user accounts, just one-time anonymous transactions, so lying
+                                about who you are and what you bought was easy.
+                            </p>
+                            <p>
+                                I led integration of a browser fingerprinting solution, then built deterministic
+                                fraud rules on that data. Those rules have automatically prevented $1.8M in
+                                fraudulent payouts to date. But the rules alone weren't keeping up with
+                                fraudsters. I tried three times to get ML resources: an engineer was let go, an
+                                internal team got reprioritized, a vendor POC was bad.
+                            </p>
+                            <p>
+                                So I built a random forest model myself. My initial approach (detecting fake
+                                receipt images) wasn't consistently good. Through hands-on data analysis, I
+                                discovered there was more signal in the fingerprinting data than in the images.
+                                I pivoted and leaned into what was already working. The model classifies ~80%
+                                of volume at ~90% accuracy and is currently being deployed as an API service.
+                            </p>
+                            <p>
+                                I also built a Google Colab validation workflow so an operations team member
+                                could test the model firsthand. That built internal advocacy and surfaced a
+                                fraud cluster the model missed. I shipped deterministic rules for that gap in
+                                2 days. They quickly became our top-performing detection rules.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card card-expandable">
+                        <div class="card-header">
+                            <h3>Payments Platform</h3>
+                            <span class="card-label">Platform Product</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="project-summary">
+                                Right-sized a payments platform from broad ambitions to what users needed.
+                                Defined the MVP and delivered in 6 months. Centralized vendor integrations
+                                across 4 products and built a ledger system that optimizes fund position.
+                            </p>
+                            <div class="project-tags">
+                                <span>Payments</span>
+                                <span>Ledger Design</span>
+                                <span>MVP Scoping</span>
+                            </div>
+                            <button class="expand-btn" onclick="toggleExpand(this)">Read more</button>
+                            <div class="expandable-content">
+                                <p>
+                                    I inherited a payments platform with broad ambitions and little to show for it.
+                                    The team had been building toward "state of the art" without a clear picture of
+                                    what users actually needed.
+                                </p>
+                                <p>
+                                    I right-sized the scope to two things that mattered: centralizing payment
+                                    vendor integrations (replacing 4 separate PayPal/gift card integrations across
+                                    products) and building a ledger system that tracks fund ownership and optimizes
+                                    cash position. I defined the MVP and delivered it in 6 months.
+                                </p>
+                                <p>
+                                    The ledger work was the most interesting part. I had to dive deep into
+                                    accounting to make sure transactions balanced correctly. The system keeps
+                                    maximum funds in our bank account earning interest and pushes just enough to
+                                    vendors to satisfy transaction volume.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card card-expandable">
+                        <div class="card-header">
+                            <h3>MathiasGPT</h3>
+                            <span class="card-label">AI / Knowledge Transfer</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="project-summary">
+                                Built a custom GPT trained on my product thinking and institutional knowledge
+                                so my team could use it as a decision-making partner during paternity leave.
+                                Designed guardrails to redirect to humans on low-confidence queries.
+                            </p>
+                            <div class="project-tags">
+                                <span>LLMs</span>
+                                <span>Custom GPT</span>
+                                <span>Knowledge Management</span>
+                            </div>
+                            <button class="expand-btn" onclick="toggleExpand(this)">Read more</button>
+                            <div class="expandable-content">
+                                <p>
+                                    I'd been using an AI copilot as part of my daily workflow: product strategy
+                                    discussions, writing user stories, QA'ing features. Over time, it became a
+                                    comprehensive knowledge base of how I approach product decisions and
+                                    institutional knowledge that hadn't made it into docs.
+                                </p>
+                                <p>
+                                    Before paternity leave, I extracted that knowledge into markdown files and
+                                    built a custom GPT for my team. Instead of guessing at my thinking or
+                                    interrupting my leave, they could ask "MathiasGPT." I designed guardrails so
+                                    it would redirect to actual humans when confidence was low rather than making
+                                    things up.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="how-i-work">
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>How I Work</h2>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            AI isn't a resume keyword for me. It's how I actually work every day. I build
+                            prototypes in Python to validate ideas before engineering invests. I use LLMs as
+                            thinking partners for product strategy, writing, and analysis. I manage context
+                            across initiatives using VS Code and GitHub Copilot.
+                        </p>
+                        <p>
+                            When I find a better way to work, I adopt it and share it openly:
+                        </p>
+                        <ul class="posts-list">
+                            <li>
+                                <a href="https://www.linkedin.com/posts/philipmathiastalbert_how-to-build-ai-product-sense-share-7439823032623394816-BDRG" target="_blank" rel="noopener">
+                                    How I evolved my AI workflow from ChatGPT to VS Code + Copilot
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.linkedin.com/posts/philipmathiastalbert_i-think-i-up-leveled-my-paternity-leave-coverage-share-7375534117708537856-X_A9" target="_blank" rel="noopener">
+                                    Building MathiasGPT for paternity leave coverage
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>
+                <a href="https://www.linkedin.com/in/philipmathiastalbert" target="_blank" rel="noopener">LinkedIn</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleExpand(btn) {
+            const content = btn.nextElementSibling;
+            const isExpanded = content.classList.toggle('expanded');
+            btn.textContent = isExpanded ? 'Show less' : 'Read more';
+        }
+    </script>
+
+</body>
+</html>
